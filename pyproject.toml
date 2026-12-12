@@ -1,0 +1,114 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "doxtr-slice"
+dynamic = ["version"]
+description = "Extract curated parts, chapters, documents, and subsections from Sphinx/Doxtr knowledge bases into self-contained sites, PDFs, EPUBs, or standalone projects"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Jens Frey", email = "jens.frey@coffeecrew.org" }
+]
+keywords = ["sphinx", "documentation", "slice", "excerpt", "doxtr", "tui"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Environment :: Plugins",
+    "Framework :: Sphinx :: Extension",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Documentation :: Sphinx",
+    "Topic :: Software Development :: Documentation",
+]
+dependencies = [
+    "sphinx>=7.0",
+    "docutils>=0.19",
+    "tomli>=2.0;python_version<'3.11'",
+    "tomli-w>=1.0",
+]
+
+[project.optional-dependencies]
+cli = [
+    "click>=8.0",
+    "rich>=13.0",
+]
+tui = [
+    "textual>=0.60",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff==0.16.9",
+    "mypy>=1.0",
+]
+all = [
+    "doxtr-slice[cli,tui,dev]",
+]
+
+[project.scripts]
+doxtr-slice = "doxtr_slice.cli.main:main"
+slice = "doxtr_slice.cli.main:main"
+
+[project.urls]
+Homepage = "https://github.com/doxtr/doxtr-slice"
+Repository = "https://github.com/doxtr/doxtr-slice"
+Issues = "https://github.com/doxtr/doxtr-slice/issues"
+
+[tool.hatch.version]
+path = "src/doxtr_slice/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/doxtr_slice"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/scripts",
+    "/README.md",
+    "/LICENSE",
+    "/CHANGELOG.md",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "T10", "ISC"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/doxtr_slice/cli/main.py" = ["E402"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_return_any = true
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = [
+    "docutils.*",
+    "tomli",
+    "tomli_w",
+    "doxtr_cli.*",
+    "doxtr_xlink.*",
+    "sphinx_needs.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short --cov=doxtr_slice --cov-report=term-missing --cov-fail-under=80"

@@ -1,0 +1,35 @@
+# AI agent / local harness artifacts
+.pi/
+.pi-subagents/
+AGENTS.md
+master-repo/
+patches/
+
+# Python / Packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.installed.cfg
+*.egg
+dist/
+build/
+.Python
+.venv/
+venv/
+
+# Tool caches & coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Sphinx / LaTeX build artifacts
+_build/
+*.log
+*.aux
+*.toc
+*.out
+*.pdf
