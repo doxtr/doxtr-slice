@@ -365,7 +365,7 @@ class SlicePruneTransform(SphinxTransform):
         if state is None or state.fallback_only:
             return
 
-        docname = self.env.current_document.docname
+        docname = self.env.docname
         document = self.document
         plan = state.plan
 

@@ -106,7 +106,7 @@ def handle_missing_reference(
 
     reftype = str(node.get("reftype", "") or "")
     reftarget = str(node.get("reftarget", "") or "")
-    refdoc = str(node.get("refdoc", "") or getattr(env.current_document, "docname", "") or "")
+    refdoc = str(node.get("refdoc", "") or env.temp_data.get("docname", "") or "")
     refexplicit = bool(node.get("refexplicit", False))
     is_xlink_placeholder = _extract_placeholder_kind(contnode)
     from_pruned_doc = bool(node.get("slice_pruned_doc"))
